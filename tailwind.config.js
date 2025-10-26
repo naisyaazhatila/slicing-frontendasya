@@ -1,5 +1,4 @@
 import formsPlugin from '@tailwindcss/forms';
-import defaultTheme from 'tailwindcss/defaultTheme';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -47,8 +46,8 @@ export default {
       },
       // Font kustom sesuai desain
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
-        serif: ['Playfair Display', ...defaultTheme.fontFamily.serif],
+           sans: ['Inter', 'sans-serif'], // Ganti jadi string 'sans-serif'
+           serif: ['Playfair Display', 'serif'], // Ganti jadi string 'serif'
       },
     },
   },
