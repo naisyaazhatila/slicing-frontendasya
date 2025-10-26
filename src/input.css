@@ -1,9 +1,118 @@
 /* Layer 1: Base Styles */
-@tailwind base;
+@import 'tailwindcss';
+
 /* Layer 2: Component Styles */
-@tailwind components;
 /* Layer 3: Utility Styles */
-@tailwind utilities;
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility btn {
+  /*
+   * ----------------------------------------
+   * Tombol (Buttons)
+   * ----------------------------------------
+   */
+  @apply inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg font-semibold text-sm tracking-wide shadow-xs transition-all duration-200 ease-in-out;
+  @apply focus:outline-hidden focus:ring-2 focus:ring-offset-2;
+  @apply dark:focus:ring-offset-dark-base-100;
+}
+@utility btn-primary {
+  @apply bg-primary text-white;
+  @apply hover:bg-primary-light;
+  @apply focus:ring-primary-dark;
+  @apply dark:bg-dark-primary dark:text-dark-base-content;
+  @apply dark:hover:bg-dark-primary-light;
+  @apply dark:focus:ring-dark-primary-dark;
+}
+@utility btn-secondary {
+  @apply bg-secondary text-primary-dark font-bold;
+  @apply hover:bg-secondary-dark;
+  @apply focus:ring-secondary-dark;
+  @apply dark:bg-dark-secondary dark:text-primary-dark;
+  @apply dark:hover:bg-dark-secondary-dark;
+  @apply dark:focus:ring-dark-secondary-dark;
+}
+@utility btn-ghost {
+  @apply bg-transparent text-base-content shadow-none;
+  @apply hover:bg-base-200/60;
+  @apply dark:text-dark-base-content dark:hover:bg-dark-base-200/60;
+}
+@utility btn-icon {
+  @apply btn btn-ghost rounded-full p-2 w-10 h-10 aspect-square;
+}
+@utility card {
+  /*
+   * ----------------------------------------
+   * Kartu (Cards)
+   * ----------------------------------------
+   */
+  @apply bg-white dark:bg-dark-base-200 rounded-xl shadow-lg overflow-hidden transition-all duration-300;
+}
+@utility card-body {
+  @apply p-4 md:p-6;
+}
+@utility card-title {
+  @apply text-lg font-bold mb-2;
+}
+@utility modal-backdrop {
+  /*
+   * ----------------------------------------
+   * Modal
+   * ----------------------------------------
+   */
+  @apply fixed inset-0 z-40 transition-opacity duration-300;
+  /* Sintaks Opacity v3 */
+  @apply bg-black/50 dark:bg-black/70;
+}
+@utility modal-box {
+  @apply fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+  @apply bg-base-100 dark:bg-dark-base-200 rounded-lg shadow-2xl p-6 w-full max-w-md;
+  @apply transition-all duration-300;
+}
+@utility form-label {
+  @apply block text-sm font-medium mb-1;
+}
+@utility alert {
+  /*
+   * ----------------------------------------
+   * Lain-lain (Alert, Badge, Dropdown)
+   * ----------------------------------------
+   */
+  @apply p-4 rounded-lg flex items-start space-x-3;
+  @apply bg-blue-100/70 border border-blue-300 text-blue-900;
+  @apply dark:bg-blue-900/30 dark:border-blue-700 dark:text-blue-200;
+}
+@utility alert-icon {
+  @apply w-5 h-5 flex-shrink-0 text-blue-500 dark:text-blue-400;
+}
+@utility badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply bg-secondary/30 text-secondary-dark dark:bg-secondary/20 dark:text-secondary-light;
+}
+@utility dropdown-menu {
+  @apply absolute right-0 mt-2 w-48 bg-white dark:bg-dark-base-200 rounded-lg shadow-lg py-1 ring-1 ring-black/5 dark:ring-white/10;
+}
+@utility dropdown-item {
+  @apply block w-full text-left px-4 py-2 text-sm text-base-content;
+  @apply hover:bg-base-200 dark:text-dark-base-content dark:hover:bg-dark-base-200/80;
+}
 
 /*
  * =================================================================
@@ -57,100 +166,6 @@
 
   /*
    * ----------------------------------------
-   * Tombol (Buttons)
-   * ----------------------------------------
-   */
-  .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg font-semibold text-sm tracking-wide shadow-sm transition-all duration-200 ease-in-out;
-    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
-    @apply dark:focus:ring-offset-dark-base-100;
-  }
-  .btn-primary {
-    @apply bg-primary text-white;
-    @apply hover:bg-primary-light;
-    @apply focus:ring-primary-dark;
-    @apply dark:bg-dark-primary dark:text-dark-base-content;
-    @apply dark:hover:bg-dark-primary-light;
-    @apply dark:focus:ring-dark-primary-dark;
-  }
-  .btn-secondary {
-    @apply bg-secondary text-primary-dark font-bold;
-    @apply hover:bg-secondary-dark;
-    @apply focus:ring-secondary-dark;
-    @apply dark:bg-dark-secondary dark:text-primary-dark;
-    @apply dark:hover:bg-dark-secondary-dark;
-    @apply dark:focus:ring-dark-secondary-dark;
-  }
-  .btn-ghost {
-    @apply bg-transparent text-base-content shadow-none;
-    @apply hover:bg-base-200/60;
-    @apply dark:text-dark-base-content dark:hover:bg-dark-base-200/60;
-  }
-  .btn-icon {
-    @apply btn btn-ghost rounded-full p-2 w-10 h-10 aspect-square;
-  }
-
-  /*
-   * ----------------------------------------
-   * Kartu (Cards)
-   * ----------------------------------------
-   */
-  .card {
-    @apply bg-white dark:bg-dark-base-200 rounded-xl shadow-lg overflow-hidden transition-all duration-300;
-  }
-  .card-body {
-    @apply p-4 md:p-6;
-  }
-  .card-title {
-    @apply text-lg font-bold mb-2;
-  }
-
-  /*
-   * ----------------------------------------
-   * Modal
-   * ----------------------------------------
-   */
-  .modal-backdrop {
-    @apply fixed inset-0 z-40 transition-opacity duration-300;
-    /* Sintaks Opacity v3 */
-    @apply bg-black/50 dark:bg-black/70;
-  }
-  .modal-box {
-    @apply fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
-    @apply bg-base-100 dark:bg-dark-base-200 rounded-lg shadow-2xl p-6 w-full max-w-md;
-    @apply transition-all duration-300;
-  }
-  .form-label {
-    @apply block text-sm font-medium mb-1;
-  }
-
-  /*
-   * ----------------------------------------
-   * Lain-lain (Alert, Badge, Dropdown)
-   * ----------------------------------------
-   */
-  .alert {
-    @apply p-4 rounded-lg flex items-start space-x-3;
-    @apply bg-blue-100/70 border border-blue-300 text-blue-900;
-    @apply dark:bg-blue-900/30 dark:border-blue-700 dark:text-blue-200;
-  }
-  .alert-icon {
-    @apply w-5 h-5 flex-shrink-0 text-blue-500 dark:text-blue-400;
-  }
-  .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
-    @apply bg-secondary/30 text-secondary-dark dark:bg-secondary/20 dark:text-secondary-light;
-  }
-  .dropdown-menu {
-    @apply absolute right-0 mt-2 w-48 bg-white dark:bg-dark-base-200 rounded-lg shadow-lg py-1 ring-1 ring-black/5 dark:ring-white/10;
-  }
-  .dropdown-item {
-    @apply block w-full text-left px-4 py-2 text-sm text-base-content;
-    @apply hover:bg-base-200 dark:text-dark-base-content dark:hover:bg-dark-base-200/80;
-  }
-
-  /*
-   * ----------------------------------------
    * Elemen Form (Kustomisasi @tailwindcss/forms)
    * ----------------------------------------
    */
@@ -170,7 +185,7 @@
   [multiple],
   textarea,
   select {
-    @apply block w-full rounded-lg border-gray-300 shadow-sm;
+    @apply block w-full rounded-lg border-gray-300 shadow-xs;
     @apply focus:border-primary focus:ring-primary;
     /* Sintaks Opacity v3 */
     @apply dark:bg-dark-base-200/50 dark:border-gray-600 dark:text-dark-base-content;
@@ -179,7 +194,7 @@
 
   /* Kustomisasi Checkbox */
   [type='checkbox'] {
-    @apply rounded-sm border-gray-300 text-primary shadow-sm;
+    @apply rounded-xs border-gray-300 text-primary shadow-xs;
     @apply focus:ring-primary focus:ring-offset-0;
     @apply dark:border-gray-600 dark:text-dark-primary dark:focus:ring-dark-primary;
     @apply dark:bg-dark-base-200/50;
@@ -187,7 +202,7 @@
   
   /* Kustomisasi Radio Button */
   [type='radio'] {
-    @apply border-gray-300 text-primary shadow-sm;
+    @apply border-gray-300 text-primary shadow-xs;
     @apply focus:ring-primary focus:ring-offset-0;
     @apply dark:border-gray-600 dark:text-dark-primary dark:focus:ring-dark-primary;
     @apply dark:bg-dark-base-200/50;

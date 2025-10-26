@@ -4,9 +4,9 @@
   "type": "module",
   "description": "Slicing project for sarasa.id",
   "main": "index.js",
-  "scripts": {
-    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
-    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+ "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify"
   },
   "keywords": [
     "tailwindcss",
@@ -16,6 +16,6 @@
   "license": "ISC",
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.7",
-    "tailwindcss": "^3.4.1"
+    "tailwindcss": "^4.1.16"
   }
 }
